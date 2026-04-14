@@ -1,0 +1,45 @@
+home html
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: #007bff; color: white; padding: 12px; border: 1px solid #ddd; }
+        td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        .btn-add { color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h3>MY Website 20230140008</h3>
+<p>Selamat datang di aplikasi!</p>
+<a th:href="@{/form}" class="btn-add">+ Input Data Mahasiswa</a>
+
+<h4>Data Mahasiswa</h4>
+<table>
+    <thead>
+    <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Jenis Kelamin</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${daftarMahasiswa.empty}">
+        <td colspan="4">Belum ada data</td>
+    </tr>
+    <tr th:each="mhs, stat : ${daftarMahasiswa}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${mhs.nama}"></td>
+        <td th:text="${mhs.nim}"></td>
+        <td th:text="${mhs.jenisKelamin}"></td>
+    </tr>
+    </tbody>
+</table>
+<br>
+<a th:href="@{/logout}" style="color: red;">Logout</a>
+</body>
+</html>
