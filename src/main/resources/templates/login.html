@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Page</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f9; padding: 50px; }
+        .box { background: white; border: 1px solid #ddd; padding: 20px; width: 350px; margin: auto; }
+        input { width: 93%; padding: 10px; margin: 10px 0; display: block; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h3>Login Page</h3>
+    <form th:action="@{/login}" method="post">
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="admin" required>
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="NIM anda" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
