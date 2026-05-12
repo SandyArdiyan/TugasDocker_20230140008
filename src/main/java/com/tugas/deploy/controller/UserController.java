@@ -1,54 +1,66 @@
 package com.tugas.deploy.controller;
 
 import com.tugas.deploy.model.User;
+import com.tugas.deploy.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class UserController {
 
-    // List untuk menyimpan data mahasiswa secara sementara di RAM
-    private static final List<User> listMahasiswa = new ArrayList<>();
+    private final String USERNAME = "admin";
+    private final String PASSWORD = "20230140008";
 
-    @GetMapping({"/", "/login"})
-    public String loginPage() {
+    private final UserService userService;
+
+    // Constructor Injection
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    // ============== LOGIN =================
+
+    @GetMapping("/")
+    public String loginpage() {
         return "login";
     }
 
     @PostMapping("/login")
-    public String handleLogin(@RequestParam String username, @RequestParam String password) {
-        // Sesuai instruksi gambar: user admin, pass bebas (nim)
-        if ("admin".equalsIgnoreCase(username)) {
+    public String login(@RequestParam String username,
+                        @RequestParam String password,
+                        Model model) {
+
+        if (USERNAME.equals(username) && PASSWORD.equals(password)) {
             return "redirect:/home";
+        } else {
+            model.addAttribute("error", "Username atau Password salah!");
+            return "login";
         }
-        return "redirect:/login";
     }
 
+    // ============== HOME =================
+
     @GetMapping("/home")
-    public String homePage(Model model) {
-        model.addAttribute("daftarMahasiswa", listMahasiswa);
+    public String homepage(Model model) {
+        model.addAttribute("dataList", userService.getAllUsers());
         return "home";
     }
 
+    // ============== CREATE =================
+
     @GetMapping("/form")
-    public String formPage(Model model) {
-        // Kirim objek user kosong ke form agar tidak Error 500
-        model.addAttribute("userObjek", new User());
+    public String showForm(Model model) {
+        model.addAttribute("user", new User());
         return "form";
     }
 
-    @PostMapping("/submit-form")
-    public String submitForm(@ModelAttribute("userObjek") User mhs) {
-        listMahasiswa.add(mhs);
+    @PostMapping("/submit")
+    public String submitForm(@ModelAttribute User user) {
+        userService.adduser(user); // simpan ke DB
         return "redirect:/home";
-    }
-
-    @GetMapping("/logout")
-    public String logout() {
-        return "redirect:/login";
     }
 }

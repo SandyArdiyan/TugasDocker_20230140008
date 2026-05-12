@@ -1,24 +1,115 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Login Page</title>
+    <meta charset="UTF-8">
+    <title>Login Page - Tugas Docker</title>
     <style>
-        body { font-family: sans-serif; background-color: #f4f7f9; padding: 50px; }
-        .box { background: white; border: 1px solid #ddd; padding: 20px; width: 350px; margin: auto; }
-        input { width: 93%; padding: 10px; margin: 10px 0; display: block; }
-        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .login-header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #007bff;
+            margin-bottom: 15px;
+        }
+        h3 {
+            margin: 10px 0;
+            color: #333;
+            font-size: 24px;
+        }
+        .welcome-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Agar padding tidak merusak lebar */
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .footer-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
     </style>
 </head>
 <body>
+
 <div class="box">
-    <h3>Login Page</h3>
+    <div class="login-header">
+        <img th:src="@{/foto-profil.jpg}" alt="User Profile">
+
+        <h3>Selamat Datang</h3>
+        <p class="welcome-text">
+            Jangan Lupa makan jangan makan harapan  wkwk. <br>
+        </p>
+    </div>
+
     <form th:action="@{/login}" method="post">
-        <label>Username:</label>
-        <input type="text" name="username" placeholder="admin" required>
-        <label>Password:</label>
-        <input type="password" name="password" placeholder="NIM anda" required>
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Masukkan username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Masukkan NIM Anda" required>
+
         <button type="submit">Login</button>
     </form>
+
+    <div class="footer-text">
+        &copy; 2024 Aplikasi Mahasiswa - Tugas Docker
+    </div>
 </div>
+
 </body>
 </html>
